@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    {
+      "op": "setPlayerStart",
+      "playerId": 1,
+      "x": -35,
+      "z": 3
+    },
+    {
+      "op": "setPlayerStart",
+      "playerId": 2,
+      "x": 36,
+      "z": -35
+    },
+    {
+      "op": "addLayer",
+      "name": "RiverAcceptance"
+    },
+    {
+      "op": "placeEntity",
+      "blueprint": "resource_gold_deposit_small",
+      "layer": "RiverAcceptance",
+      "owner": 0,
+      "x": -33,
+      "z": -13
+    },
+    {
+      "op": "placeEntity",
+      "blueprint": "bridge_west_stone_long",
+      "layer": "RiverAcceptance",
+      "owner": 0,
+      "x": 0,
+      "z": 25
+    },
+    {
+      "op": "addRoadSpline",
+      "name": "East Bank Control",
+      "layer": "RiverAcceptance",
+      "material": "civilizations/dirt/road_4m_dirt_cart_a",
+      "width": 4,
+      "points": [
+        {
+          "x": 26,
+          "z": 11
+        },
+        {
+          "x": 31,
+          "z": 20
+        },
+        {
+          "x": 38,
+          "z": 24
+        },
+        {
+          "x": 43,
+          "z": 31
+        }
+      ]
+    }
+  ]
+}

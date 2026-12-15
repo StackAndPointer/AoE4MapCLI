@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "mode": "function",
+  "duration": 10,
+  "holdSeconds": 1,
+  "eye": ["(550-380*u)*sin(2*pi*u*u)", "740-550*u+30*sin(2*pi*u)", "(550-380*u)*cos(2*pi*u*u)"],
+  "target": ["138*u", "58-45*u", "144*u"]
+}

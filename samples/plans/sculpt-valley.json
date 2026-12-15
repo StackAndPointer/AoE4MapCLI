@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    {"op":"sculptTerrain","canvas":"land","mode":"set","points":[{"x":-26,"z":18},{"x":0,"z":26},{"x":26,"z":18}],"radius":17,"feather":0.9,"value":13},
+    {"op":"sculptTerrain","canvas":"land","mode":"add","points":[{"x":-20,"z":20}],"radius":10,"feather":1,"value":5},
+    {"op":"sculptTerrain","canvas":"land","mode":"smooth","points":[{"x":-20,"z":20}],"radius":10,"feather":0.25},
+    {"op":"sculptTerrain","canvas":"land","mode":"ramp","points":[{"x":0,"z":0},{"x":0,"z":26}],"radius":6,"feather":0.5,"value":0,"endHeight":13},
+    {"op":"sculptTerrain","canvas":"water","mode":"set","points":[{"x":-24,"z":-18},{"x":-8,"z":-20}],"radius":10,"feather":0.4,"value":2},
+    {"op":"paintLandTile","material":"biome_temperate_deciduous/sand/sand_pebble_beach_a","x":-13,"z":-20,"size":9},
+    {"op":"paintLandTile","material":"biome_temperate_deciduous/sand/sand_pebble_beach_a","x":-24,"z":-18,"size":9},
+    {"op":"paintLandTilePath","material":"biome_temperate_deciduous/sand/sand_pebble_beach_a","width":5,"points":[{"x":-12,"z":-17},{"x":0,"z":0},{"x":0,"z":24}]}
+  ]
+}

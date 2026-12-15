@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    {"op":"addLayer","name":"orchard"},
+    {"op":"copyObject","layer":"valley_props","name":"birch","toLayer":"orchard","newName":"birch_east","x":20,"z":-10,"yawDegrees":100,"properties":{"Scale":1.2}},
+    {"op":"editObject","layer":"valley_props","name":"worker","toLayer":"orchard","x":18,"z":-12,"owner":2,"yawDegrees":75},
+    {"op":"editObject","layer":"valley_props","name":"valley_route","points":[{"x":12,"z":-10},{"x":0,"z":0},{"x":0,"z":24}]},
+    {"op":"deleteObject","layer":"valley_props","name":"track"}
+  ]
+}

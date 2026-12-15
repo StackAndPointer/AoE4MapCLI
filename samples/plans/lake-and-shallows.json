@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    {
+      "op": "importHeightMap",
+      "image": "lake-land.png",
+      "minHeight": 0,
+      "maxHeight": 20
+    },
+    {
+      "op": "importWaterHeightMap",
+      "image": "lake-water.png",
+      "minHeight": 0,
+      "maxHeight": 20
+    }
+  ]
+}

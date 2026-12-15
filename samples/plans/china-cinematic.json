@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "mode": "cinematic",
+  "holdSeconds": 1,
+  "keyframes": [
+    {
+      "time": 0,
+      "eye": [
+        0,
+        910,
+        276
+      ],
+      "target": [
+        0,
+        58,
+        0
+      ]
+    },
+    {
+      "time": 1,
+      "eye": [
+        0,
+        910,
+        276
+      ],
+      "target": [
+        0,
+        58,
+        0
+      ],
+      "transition": "linear"
+    },
+    {
+      "time": 2.5,
+      "eye": [
+        -320,
+        620,
+        195
+      ],
+      "target": [
+        -70,
+        45,
+        35
+      ]
+    },
+    {
+      "time": 4,
+      "eye": [
+        -380,
+        415,
+        -75
+      ],
+      "target": [
+        -12,
+        20,
+        55
+      ]
+    },
+    {
+      "time": 5.5,
+      "eye": [
+        -245,
+        288,
+        -260
+      ],
+      "target": [
+        72,
+        16,
+        110
+      ]
+    },
+    {
+      "time": 6.5,
+      "eye": [
+        -75,
+        195,
+        -120
+      ],
+      "target": [
+        138,
+        13,
+        144
+      ],
+      "transition": "ease-in-out"
+    },
+    {
+      "time": 7,
+      "eye": [
+        208,
+        85,
+        208
+      ],
+      "target": [
+        138,
+        13,
+        144
+      ],
+      "transition": "cut"
+    },
+    {
+      "time": 8.5,
+      "eye": [
+        185,
+        58,
+        198
+      ],
+      "target": [
+        138,
+        13,
+        144
+      ],
+      "transition": "ease-in-out"
+    }
+  ]
+}

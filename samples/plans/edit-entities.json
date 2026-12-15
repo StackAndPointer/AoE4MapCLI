@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    {
+      "op": "editEntity",
+      "target": {
+        "blueprint": "resource_gold_deposit_small",
+        "layer": "resourcenodes",
+        "owner": 0,
+        "x": 24.5,
+        "z": -14
+      },
+      "x": 21,
+      "z": -16,
+      "yawDegrees": 90
+    },
+    {
+      "op": "deleteEntity",
+      "target": {
+        "blueprint": "resource_pickup_gold",
+        "layer": "resourcenodes",
+        "owner": 0,
+        "x": -11,
+        "z": 8.5
+      }
+    }
+  ]
+}

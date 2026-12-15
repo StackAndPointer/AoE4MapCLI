@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    {
+      "op": "editEntity",
+      "target": {
+        "blueprint": "bridge_west_stone_long",
+        "layer": "RiverAcceptance",
+        "owner": 0,
+        "x": 0,
+        "z": 25
+      },
+      "y": 13.96,
+      "yawDegrees": 90
+    }
+  ]
+}

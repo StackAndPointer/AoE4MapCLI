@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    {
+      "op": "paintImpassPath",
+      "passType": "infantry",
+      "blocked": true,
+      "points": [
+        {
+          "x": -18,
+          "z": 0
+        },
+        {
+          "x": -6,
+          "z": 0
+        },
+        {
+          "x": 6,
+          "z": 0
+        },
+        {
+          "x": 18,
+          "z": 0
+        }
+      ]
+    }
+  ]
+}

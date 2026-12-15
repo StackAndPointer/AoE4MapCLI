@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    {"op":"paintCanvas","canvas":"grass","points":[{"x":13,"z":-12},{"x":26,"z":-7}],"size":11,"value":"data:art/scenarios/grass/types/flower_daisy.gdf","height":160,"state":"Normal"},
+    {"op":"paintCanvas","canvas":"colour","points":[{"x":13,"z":-12},{"x":26,"z":-7}],"size":11,"value":"#74B866"},
+    {"op":"paintCanvas","canvas":"snow","points":[{"x":-20,"z":22}],"size":9,"value":0.25},
+    {"op":"paintCanvas","canvas":"interactivity","points":[{"x":0,"z":0}],"size":3,"value":3},
+    {"op":"paintCanvas","canvas":"waterTile","points":[{"x":-18,"z":-19}],"size":5,"value":0}
+  ]
+}

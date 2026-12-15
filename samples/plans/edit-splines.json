@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    {"op":"editSpline","kind":"road","layer":"native_roads","name":"North track","mode":"CatRom","properties":{"Width":6,"RemoveGrass":true},"points":[{"x":-30,"z":8},{"x":-15,"z":12},{"x":0,"z":4},{"x":20,"z":7},{"x":34,"z":8}]},
+    {"op":"editSpline","kind":"wall","layer":"city_walls","name":"North Wall","points":[{"x":-36,"z":-26},{"x":28,"z":-26},{"x":36,"z":6}]}
+  ]
+}

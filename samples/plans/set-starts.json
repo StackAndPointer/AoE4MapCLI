@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    { "op": "setPlayerStart", "playerId": 1, "x": -12.5, "z": 17.25 },
+    { "op": "setPlayerStart", "playerId": 2, "x": 18, "z": -9.5 },
+    { "op": "setPlayerTeam", "playerId": 1, "teamId": 1 }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    {
+      "op": "setPlayerTeam",
+      "playerId": 1,
+      "teamId": 1
+    },
+    {
+      "op": "addLayer",
+      "name": "ResourceNodes"
+    }
+  ]
+}

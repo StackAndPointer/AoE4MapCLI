@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    {
+      "op": "addLayer",
+      "name": "locked_editor",
+      "locked": true
+    },
+    {
+      "op": "addLayer",
+      "name": "tagged_variant",
+      "layerSetTags": "winter patrol"
+    },
+    {
+      "op": "addLayer",
+      "name": "open_draft"
+    }
+  ]
+}

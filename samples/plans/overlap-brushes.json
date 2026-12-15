@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    {"op":"paintWaterFlow","x":0,"z":24,"size":3,"strength":0.75,"directionDegrees":90},
+    {"op":"paintWaterFlow","x":1,"z":24,"size":3,"strength":0.75,"directionDegrees":270},
+    {"op":"paintImpass","passType":"infantry","x":24,"z":0,"size":5,"blocked":true},
+    {"op":"paintImpassPath","passType":"Infantry","points":[{"x":22,"z":0},{"x":26,"z":0}],"blocked":false},
+    {"op":"paintImpass","passType":"infantry","x":24,"z":0,"size":1,"blocked":true},
+    {"op":"paintCanvas","canvas":"colour","points":[{"x":10,"z":0},{"x":16,"z":0}],"size":3,"value":"#0080FF"},
+    {"op":"paintCanvas","canvas":"colour","points":[{"x":12,"z":1}],"size":3,"value":"#FF8800"},
+    {"op":"paintLandTile","material":"biome_temperate_deciduous/sand/sand_pebble_beach_a","x":-12,"z":0,"size":7},
+    {"op":"paintLandTilePath","material":"biome_temperate_deciduous/dirt/dirt_grass_patch_a_lush","width":3,"points":[{"x":-16,"z":0},{"x":-8,"z":0}]}
+  ]
+}

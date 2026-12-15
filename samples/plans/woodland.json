@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    {"op":"replaceLandTile","from":"_design_metrics/gb_grid_light","to":"biome_temperate_deciduous/dirt/dirt_grass_patch_a_lush"},
+    {"op":"addLayer","name":"birch_grove"},
+    {"op":"scatterObjects","layer":"birch_grove","name":"grove","asset":"data:art/environment/biome_temperate_deciduous/trees/birch_med_wild/birch_med_wild.rgm","x":25,"z":0,"radius":17,"spacing":3.5,"count":27,"seed":904,"minScale":0.8,"maxScale":1.5},
+    {"op":"scatterObjects","layer":"birch_grove","name":"shore","asset":"data:art/environment/biome_temperate_deciduous/trees/birch_med_wild/birch_med_wild.rgm","x":-29,"z":-5,"radius":15,"spacing":4.5,"count":12,"seed":912,"minScale":0.9,"maxScale":1.6}
+  ]
+}

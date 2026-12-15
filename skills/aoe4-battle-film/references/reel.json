@@ -1,0 +1,27 @@
+{
+  "fps": 24,
+  "handles": 6,
+  "shots": [
+    {
+      "id": "ridge",
+      "note": "Establish the ridge and road in a wide shot with space for a title.",
+      "frames": 120,
+      "from": {"eye": [158, 206, 151], "target": [-6, 60, 28]},
+      "to": {"eye": [113, 199, 171], "target": [-24, 63, 33]},
+      "move": "ease-in-out"
+    },
+    {
+      "id": "road",
+      "note": "Track along the road and check that foreground trees do not hide the procession.",
+      "frames": 96,
+      "from": {"eye": [84, 106, -28], "target": [31, 65, 31]},
+      "to": {"eye": [64, 100, -37], "target": [15, 66, 31]}
+    },
+    {
+      "id": "gate",
+      "note": "Hold a close-up and bring in footsteps ahead of the next reel.",
+      "frames": 72,
+      "from": {"eye": [12, 83, 21], "target": [-20, 75, 31]}
+    }
+  ]
+}

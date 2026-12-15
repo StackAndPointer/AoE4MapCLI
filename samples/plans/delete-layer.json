@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    {
+      "op": "deleteLayer",
+      "name": "decorations"
+    }
+  ]
+}

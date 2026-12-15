@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    {"op":"setScenario","properties":{"Name":"Birch Valley","Description":"A road across a ridge","StartLocation":"Fixed","PlayerDropBehavior":"AiTakeover","CameraOverrideGlobalSettings":true,"CameraHeight":32}},
+    {"op":"setPlayer","playerId":1,"properties":{"Status":"Open","LockTeam":true,"DoNotRandomize":true}},
+    {"op":"setPlayer","playerId":2,"properties":{"Status":"AI","AIDifficulty":"Hard","LockAIDifficulty":true}},
+    {"op":"setTerrain","properties":{"CompositeMinHeightEnabled":true,"CompositeMinHeight":0.5}},
+    {"op":"setWaterTile","index":0,"properties":{"DisplayName":"Lake","DeepWaterColour":"#235C8A","DeepWaterDepth":1.5,"IsReflective":true,"Bumpiness":0.4}}
+  ]
+}

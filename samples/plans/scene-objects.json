@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    {"op":"addLayer","name":"valley_props"},
+    {"op":"addObject","kind":"Visual","layer":"valley_props","name":"birch","asset":"data:art/environment/biome_temperate_deciduous/trees/birch_med_wild/birch_med_wild.rgm","x":15,"z":-12,"yawDegrees":30,"properties":{"Scale":1.4}},
+    {"op":"addObject","kind":"Splat","layer":"valley_props","name":"track","asset":"data:art/scenarios/textures/splats/civilizations/dirt/road_2m_dirt_path_a.rrmaterial","x":11,"z":-8,"yawDegrees":40,"scale":[3,9]},
+    {"op":"addObject","kind":"Squad","layer":"valley_props","name":"worker","asset":"sbps/races/abbasid/unit_villager_1_abb","owner":1,"x":12,"z":-10},
+    {"op":"addObject","kind":"Light","layer":"valley_props","name":"warm_light","x":14,"z":-12,"y":4,"properties":{"LightType":"Point","Colour":"#FFCE80","Intensity":3,"AttenuationEnd":12}},
+    {"op":"addObject","kind":"ScarMarker","layer":"valley_props","name":"valley_lookout","asset":"markers/Camera","x":0,"z":10},
+    {"op":"addObject","kind":"WaypointPath","layer":"valley_props","name":"valley_route","points":[{"x":0,"z":0},{"x":0,"z":10},{"x":0,"z":22}]}
+  ]
+}

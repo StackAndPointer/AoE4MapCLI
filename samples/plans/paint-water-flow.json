@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    {
+      "op": "paintWaterFlow",
+      "x": 0,
+      "z": 24,
+      "size": 3,
+      "strength": 0.75,
+      "directionDegrees": 90
+    }
+  ]
+}

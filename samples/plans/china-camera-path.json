@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "mode": "kinematic",
+  "holdSeconds": 0.5,
+  "keyframes": [
+    {"eye": [-360, 395, -335], "target": [0, 8, 0]},
+    {"eye": [-220, 285, -230], "target": [80, 18, 50], "speed": 40, "acceleration": 25},
+    {"eye": [-120, 220, -130], "target": [138, 13, 144], "speed": 107.5, "acceleration": -20}
+  ]
+}

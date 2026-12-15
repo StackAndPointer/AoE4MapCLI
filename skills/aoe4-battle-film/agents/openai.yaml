@@ -1,0 +1,4 @@
+interface:
+  display_name: "Age of Empires IV Historical Films"
+  short_description: "Stage, record, narrate and verify historical map films"
+  default_prompt: "Use $aoe4-battle-film to turn the requested battle into a map reenactment with Microsoft cloud Mandarin narration, subtitles and music."

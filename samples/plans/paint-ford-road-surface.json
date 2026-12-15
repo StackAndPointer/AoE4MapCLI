@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    {
+      "op": "paintLandTilePath",
+      "material": "biome_temperate_deciduous/sand/sand_pebble_beach_a",
+      "width": 3,
+      "points": [
+        {
+          "x": -18,
+          "z": 0
+        },
+        {
+          "x": -6,
+          "z": 0
+        },
+        {
+          "x": 6,
+          "z": 0
+        },
+        {
+          "x": 18,
+          "z": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    {
+      "op": "addLayer",
+      "name": "custom_starts"
+    },
+    {
+      "op": "createPlayerStart",
+      "playerId": 1,
+      "layer": "custom_starts",
+      "x": -18.25,
+      "z": 7.5
+    }
+  ]
+}

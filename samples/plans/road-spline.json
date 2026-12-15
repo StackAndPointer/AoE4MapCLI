@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    {
+      "op": "addLayer",
+      "name": "native_roads"
+    },
+    {
+      "op": "addRoadSpline",
+      "name": "North track",
+      "layer": "native_roads",
+      "material": "civilizations/dirt/road_4m_dirt_cart_a",
+      "width": 4,
+      "points": [
+        {
+          "x": -24,
+          "z": 16
+        },
+        {
+          "x": -6,
+          "z": 18
+        },
+        {
+          "x": 8,
+          "z": 7
+        },
+        {
+          "x": 26,
+          "z": 10
+        }
+      ]
+    }
+  ]
+}

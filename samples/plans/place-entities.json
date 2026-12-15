@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    {
+      "op": "addLayer",
+      "name": "ResourceNodes"
+    },
+    {
+      "op": "placeEntity",
+      "blueprint": "resource_gold_deposit_small",
+      "layer": "resourcenodes",
+      "owner": 0,
+      "x": 24.5,
+      "z": -14
+    },
+    {
+      "op": "placeEntity",
+      "blueprint": "resource_pickup_gold",
+      "layer": "resourcenodes",
+      "owner": 0,
+      "x": -11,
+      "z": 8.5
+    },
+    {
+      "op": "placeEntity",
+      "blueprint": "unit_villager_1_eng",
+      "layer": "resourcenodes",
+      "owner": 1,
+      "x": 4,
+      "z": 24
+    }
+  ]
+}

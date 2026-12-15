@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    {"op":"setAtmosphereState","index":0,"properties":{
+      "TimeOfDayProp":"Dusk","SunLightOrbit":235,"SunLightAngle":16,
+      "SunLightDiffuseColour":"#FFAD69","SunLightDiffuseIntensity":12,
+      "AmbientScale":4,"WindStrength":12,"WindDirection":180
+    }}
+  ]
+}

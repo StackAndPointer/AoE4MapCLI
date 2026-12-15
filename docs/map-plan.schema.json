@@ -1,0 +1,1006 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AoE4MapCLI edit plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "operations"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "items": {
+        "oneOf": [
+          {
+            "type":"object","additionalProperties":false,"required":["op","canvas","image"],
+            "properties":{
+              "op":{"const":"importCanvas"},"canvas":{"enum":["colour","snow","interactivity","flow","foam"]},
+              "image":{"type":"string","maxLength":1024,"pattern":"\\.[Pp][Nn][Gg]$"}
+            }
+          },
+          {
+            "type":"object","required":["op","from","to"],"additionalProperties":false,
+            "properties":{
+              "op":{"const":"replaceLandTile"},"from":{"type":"string","minLength":1,"maxLength":260},
+              "to":{"type":"string","minLength":1,"maxLength":260}
+            }
+          },
+          {
+            "type":"object","additionalProperties":false,
+            "required":["op","name","layer","asset","x","z","radius","spacing","count","seed","minScale","maxScale"],
+            "properties":{
+              "op":{"const":"scatterObjects"},"layer":{"$ref":"#/$defs/shortText"},
+              "name":{"type":"string","minLength":1,"maxLength":64},"asset":{"type":"string","minLength":1,"maxLength":512},
+              "x":{"$ref":"#/$defs/coordinate"},"z":{"$ref":"#/$defs/coordinate"},
+              "radius":{"type":"number","minimum":0.5,"maximum":512},"spacing":{"type":"number","minimum":0.1,"maximum":512},
+              "count":{"type":"integer","minimum":1,"maximum":512},"seed":{"type":"integer","minimum":0,"maximum":2147483647},
+              "minScale":{"type":"number","minimum":0.01,"maximum":16},"maxScale":{"type":"number","minimum":0.01,"maximum":16}
+            }
+          },
+          {
+            "type":"object","required":["op","properties"],"additionalProperties":false,
+            "properties":{
+              "op":{"enum":["setScenario","setTerrain","setPlayer","setLayer","setWaterTile","setAtmosphereState"]},
+              "properties":{"$ref":"#/$defs/editorProperties"},
+              "layer":{"$ref":"#/$defs/shortText"},
+              "index":{"type":"integer","minimum":0,"maximum":255},
+              "playerId":{"type":"integer","minimum":1,"maximum":16}
+            },
+            "oneOf":[
+              {"properties":{"op":{"enum":["setScenario","setTerrain"]}},"maxProperties":2},
+              {"properties":{"op":{"const":"setLayer"}},"required":["layer"],"maxProperties":3},
+              {"properties":{"op":{"const":"setPlayer"}},"required":["playerId"],"maxProperties":3},
+              {"properties":{"op":{"enum":["setWaterTile","setAtmosphereState"]}},"required":["index"],"maxProperties":3}
+            ]
+          },
+          {
+            "type":"object","additionalProperties":false,"required":["op","kind","layer","name"],
+            "properties":{
+              "op":{"enum":["editSpline","deleteSpline"]},"kind":{"enum":["road","wall"]},
+              "layer":{"$ref":"#/$defs/shortText"},"name":{"$ref":"#/$defs/shortText"},
+              "mode":{"enum":["Linear","CatRom","BSpline"]},
+              "points":{"$ref":"#/$defs/stroke","minItems":2},
+              "properties":{"$ref":"#/$defs/editorProperties","properties":{"Width":{"type":"number","minimum":0.5,"maximum":32},"Tiling":{"type":"number","minimum":0.01,"maximum":1000}}}
+            },
+            "if":{"properties":{"op":{"const":"deleteSpline"}}},"then":{"maxProperties":4},
+            "else":{"minProperties":5,"if":{"properties":{"kind":{"const":"wall"}}},"then":{"properties":{"mode":false}}}
+          },
+          {
+            "type":"object","additionalProperties":false,"required":["op","layer","name"],
+            "properties":{
+              "op":{"enum":["addObject","editObject","copyObject"]},
+              "layer":{"$ref":"#/$defs/shortText"},"name":{"$ref":"#/$defs/shortText"},
+              "toLayer":{"$ref":"#/$defs/shortText"},"newName":{"$ref":"#/$defs/shortText"},
+              "kind":{"enum":["Visual","Squad","Splat","Decal","Light","FogVolume","ScarMarker","WaypointPath"]},
+              "asset":{"type":"string","minLength":1,"maxLength":512},
+              "x":{"$ref":"#/$defs/coordinate"},"y":{"$ref":"#/$defs/coordinate"},"z":{"$ref":"#/$defs/coordinate"},
+              "yawDegrees":{"type":"number","minimum":-360,"maximum":360},
+              "owner":{"type":"integer","minimum":0,"maximum":16},
+              "scale":{"type":"array","minItems":2,"maxItems":3,"items":{"type":"number","exclusiveMinimum":0,"maximum":256}},
+              "points":{"$ref":"#/$defs/stroke","minItems":2},
+              "properties":{"$ref":"#/$defs/editorProperties"}
+            },
+            "dependentRequired":{"x":["z"],"z":["x"]},
+            "if":{"properties":{"op":{"const":"addObject"}}},
+            "then":{
+              "required":["kind"],"properties":{"toLayer":false,"newName":false},
+              "allOf":[
+                {"if":{"properties":{"kind":{"const":"WaypointPath"}}},"then":{"required":["points"],"properties":{"x":false,"y":false}},"else":{"required":["x","z"],"properties":{"points":false}}},
+                {"if":{"properties":{"kind":{"enum":["Visual","Squad","Splat","Decal","ScarMarker"]}}},"then":{"required":["asset"]},"else":{"properties":{"asset":false}}}
+              ]
+            },
+            "else":{"minProperties":4,"properties":{"kind":false,"asset":false},"if":{"properties":{"op":{"const":"copyObject"}}},"then":{"required":["newName"]}}
+          },
+          {
+            "type":"object","additionalProperties":false,"required":["op","layer","name"],
+            "properties":{"op":{"const":"deleteObject"},"layer":{"$ref":"#/$defs/shortText"},"name":{"$ref":"#/$defs/shortText"}}
+          },
+          {
+            "type":"object","additionalProperties":false,
+            "required":["op","canvas","points","size","value"],
+            "properties":{
+              "op":{"const":"paintCanvas"},
+              "canvas":{"enum":["grass","colour","waterTile","snow","interactivity"]},
+              "points":{"$ref":"#/$defs/stroke"},
+              "size":{"type":"integer","minimum":1,"maximum":31,"not":{"multipleOf":2}},
+              "value":{},
+              "height":{"type":"integer","minimum":0,"maximum":255},
+              "state":{"enum":["Normal","Crushed","Burnt"]}
+            },
+            "if":{"properties":{"canvas":{"const":"grass"}}},
+            "then":{"required":["height","state"],"properties":{"value":{"type":"string","minLength":1,"maxLength":512}}},
+            "else":{
+              "properties":{"height":false,"state":false},
+              "oneOf":[
+                {"properties":{"canvas":{"const":"colour"},"value":{"type":"string","pattern":"^#[0-9a-fA-F]{6}$"}}},
+                {"properties":{"canvas":{"const":"waterTile"},"value":{"type":"integer","minimum":0,"maximum":255}}},
+                {"properties":{"canvas":{"const":"snow"},"value":{"type":"number","minimum":0,"maximum":10}}},
+                {"properties":{"canvas":{"const":"interactivity"},"value":{"type":"integer","minimum":0,"maximum":63}}}
+              ]
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["op","canvas","mode","points","radius","feather"],
+            "properties": {
+              "op": {"const":"sculptTerrain"},
+              "canvas": {"enum":["land","water"]},
+              "mode": {"enum":["set","add","smooth","ramp"]},
+              "points": {"$ref":"#/$defs/stroke"},
+              "radius": {"type":"number","minimum":0.5,"maximum":128},
+              "feather": {"type":"number","minimum":0,"maximum":1},
+              "value": {"type":"number","minimum":-200,"maximum":200},
+              "endHeight": {"type":"number","minimum":0,"maximum":200}
+            },
+            "allOf": [
+              {"if":{"properties":{"mode":{"const":"smooth"}}},"then":{"not":{"required":["value"]}},"else":{"required":["value"]}},
+              {"if":{"properties":{"mode":{"const":"ramp"}}},"then":{"required":["endHeight"],"properties":{"points":{"minItems":2,"maxItems":2}}},"else":{"not":{"required":["endHeight"]}}},
+              {"if":{"properties":{"mode":{"enum":["ramp","set"]}}},"then":{"properties":{"value":{"minimum":0}}}}
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "playerId",
+              "teamId"
+            ],
+            "properties": {
+              "op": {
+                "const": "setPlayerTeam"
+              },
+              "playerId": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16
+              },
+              "teamId": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 15
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "playerId",
+              "x",
+              "z"
+            ],
+            "properties": {
+              "op": {
+                "const": "setPlayerStart"
+              },
+              "playerId": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16
+              },
+              "x": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "z": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "playerId",
+              "layer",
+              "x",
+              "z"
+            ],
+            "properties": {
+              "op": {
+                "const": "createPlayerStart"
+              },
+              "playerId": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16
+              },
+              "layer": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "x": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "z": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "playerId"
+            ],
+            "properties": {
+              "op": {
+                "const": "deletePlayerStart"
+              },
+              "playerId": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "name"
+            ],
+            "properties": {
+              "op": {
+                "const": "addLayer"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]*(?![\\s\\S])",
+                "not": {
+                  "pattern": "^(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][0-9])$"
+                }
+              },
+              "locked": {
+                "type": "boolean"
+              },
+              "layerSetTags": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "^[A-Za-z0-9_-]{1,32}(?: [A-Za-z0-9_-]{1,32}){0,15}(?![\\s\\S])"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "blueprint",
+              "layer",
+              "owner",
+              "x",
+              "z"
+            ],
+            "properties": {
+              "op": {
+                "const": "placeEntity"
+              },
+              "properties":{"$ref":"#/$defs/editorProperties"},
+              "y":{"$ref":"#/$defs/coordinate"},
+              "yawDegrees":{"type":"number","minimum":-360,"maximum":360},
+              "blueprint": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 260
+              },
+              "layer": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "owner": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 16
+              },
+              "x": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "z": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "target"
+            ],
+            "properties": {
+              "op": {
+                "const": "editEntity"
+              },
+              "owner":{"type":"integer","minimum":0,"maximum":16},
+              "properties":{"$ref":"#/$defs/editorProperties"},
+              "target": {
+                "$ref": "#/$defs/entityTarget"
+              },
+              "x": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "z": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "y": {
+                "description": "Optional absolute world elevation. A move with x/z but no y conforms to land height.",
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "yawDegrees": {
+                "type": "number",
+                "minimum": -360,
+                "maximum": 360
+              }
+            },
+            "dependentRequired": {
+              "x": [
+                "z"
+              ],
+              "z": [
+                "x"
+              ]
+            },
+            "anyOf": [
+              {"required":["owner"]},
+              {"required":["properties"]},
+              {
+                "required": [
+                  "x",
+                  "z"
+                ]
+              },
+              {
+                "required": [
+                  "yawDegrees"
+                ]
+              },
+              {
+                "required": [
+                  "y"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "target"
+            ],
+            "properties": {
+              "op": {
+                "const": "deleteEntity"
+              },
+              "target": {
+                "$ref": "#/$defs/entityTarget"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "image",
+              "minHeight",
+              "maxHeight"
+            ],
+            "properties": {
+              "op": {
+                "const": "importHeightMap"
+              },
+              "image": {
+                "type": "string",
+                "pattern": "\\.[Pp][Nn][Gg](?![\\s\\S])"
+              },
+              "minHeight": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 200
+              },
+              "maxHeight": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 200
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "image",
+              "mode",
+              "displacement"
+            ],
+            "properties": {
+              "op": {
+                "const": "importHeightMap"
+              },
+              "image": {
+                "type": "string",
+                "pattern": "\\.[Pp][Nn][Gg](?![\\s\\S])"
+              },
+              "mode": {
+                "enum": [
+                  "additive",
+                  "subtractive"
+                ]
+              },
+              "displacement": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 200
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "from",
+              "to"
+            ],
+            "properties": {
+              "op": {
+                "const": "renameLayer"
+              },
+              "from": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]*(?![\\s\\S])",
+                "not": {
+                  "pattern": "^(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][0-9])$"
+                }
+              },
+              "to": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]*(?![\\s\\S])",
+                "not": {
+                  "pattern": "^(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][0-9])$"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "name"
+            ],
+            "properties": {
+              "op": {
+                "const": "deleteLayer"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]*(?![\\s\\S])",
+                "not": {
+                  "pattern": "^(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][0-9]|[Ll][Pp][Tt][0-9])$"
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "image",
+              "minHeight",
+              "maxHeight"
+            ],
+            "properties": {
+              "op": {
+                "const": "importWaterHeightMap"
+              },
+              "image": {
+                "type": "string",
+                "pattern": "\\.[Pp][Nn][Gg](?![\\s\\S])"
+              },
+              "minHeight": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 200
+              },
+              "maxHeight": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 200
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "image",
+              "mode",
+              "displacement"
+            ],
+            "properties": {
+              "op": {
+                "const": "importWaterHeightMap"
+              },
+              "image": {
+                "type": "string",
+                "pattern": "\\.[Pp][Nn][Gg](?![\\s\\S])"
+              },
+              "mode": {
+                "enum": [
+                  "additive",
+                  "subtractive"
+                ]
+              },
+              "displacement": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 200
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "passType",
+              "x",
+              "z",
+              "size",
+              "blocked"
+            ],
+            "properties": {
+              "op": {
+                "const": "paintImpass"
+              },
+              "passType": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "x": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "z": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 31,
+                "not": {
+                  "multipleOf": 2
+                }
+              },
+              "blocked": {
+                "type": "boolean"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "x",
+              "z",
+              "size",
+              "strength",
+              "directionDegrees"
+            ],
+            "properties": {
+              "op": {
+                "const": "paintWaterFlow"
+              },
+              "x": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "z": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "size": {
+                "type": "integer",
+                "enum": [
+                  1,
+                  3,
+                  5,
+                  7,
+                  9,
+                  11,
+                  13,
+                  15,
+                  17,
+                  19,
+                  21,
+                  23,
+                  25,
+                  27,
+                  29,
+                  31
+                ]
+              },
+              "strength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "directionDegrees": {
+                "type": "number",
+                "minimum": 0,
+                "exclusiveMaximum": 360
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "material",
+              "x",
+              "z",
+              "size"
+            ],
+            "properties": {
+              "op": {
+                "const": "paintLandTile"
+              },
+              "material": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 260
+              },
+              "x": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "z": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 31,
+                "not": {
+                  "multipleOf": 2
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "material",
+              "width",
+              "points"
+            ],
+            "properties": {
+              "op": {
+                "const": "paintLandTilePath"
+              },
+              "material": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 260
+              },
+              "width": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 63
+              },
+              "points": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 64,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "x",
+                    "z"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "number",
+                      "minimum": -1000000,
+                      "maximum": 1000000
+                    },
+                    "z": {
+                      "type": "number",
+                      "minimum": -1000000,
+                      "maximum": 1000000
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "name",
+              "layer",
+              "blueprint",
+              "owner",
+              "points"
+            ],
+            "properties": {
+              "op": {
+                "const": "addWallSpline"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "layer": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "blueprint": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 260
+              },
+              "owner": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 16
+              },
+              "points": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 64,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "x",
+                    "z"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "number",
+                      "minimum": -1000000,
+                      "maximum": 1000000
+                    },
+                    "z": {
+                      "type": "number",
+                      "minimum": -1000000,
+                      "maximum": 1000000
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "name",
+              "layer",
+              "material",
+              "width",
+              "points"
+            ],
+            "properties": {
+              "op": {
+                "const": "addRoadSpline"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "layer": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "material": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 260
+              },
+              "width": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 32
+              },
+              "points": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 64,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "x",
+                    "z"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "number",
+                      "minimum": -1000000,
+                      "maximum": 1000000
+                    },
+                    "z": {
+                      "type": "number",
+                      "minimum": -1000000,
+                      "maximum": 1000000
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "passType",
+              "blocked",
+              "points"
+            ],
+            "properties": {
+              "op": {
+                "const": "paintImpassPath"
+              },
+              "passType": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "blocked": {
+                "type": "boolean"
+              },
+              "points": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 64,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "x",
+                    "z"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "number",
+                      "minimum": -1000000,
+                      "maximum": 1000000
+                    },
+                    "z": {
+                      "type": "number",
+                      "minimum": -1000000,
+                      "maximum": 1000000
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "shortText":{"type":"string","minLength":1,"maxLength":128},
+    "editorProperties":{
+      "type":"object","minProperties":1,"maxProperties":48,"propertyNames":{"type":"string","minLength":1,"maxLength":64},
+      "additionalProperties":{"type":["string","number","boolean"],"maxLength":2048,"minimum":-1000000,"maximum":1000000}
+    },
+    "stroke": {
+      "type":"array","minItems":1,"maxItems":64,
+      "items":{
+        "type":"object","additionalProperties":false,"required":["x","z"],
+        "properties":{"x":{"$ref":"#/$defs/coordinate"},"z":{"$ref":"#/$defs/coordinate"}}
+      }
+    },
+    "coordinate":{"type":"number","minimum":-1000000,"maximum":1000000},
+    "entityTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "blueprint",
+        "layer",
+        "owner",
+        "x",
+        "z"
+      ],
+      "properties": {
+        "blueprint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 260
+        },
+        "layer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "owner": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "x": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "z": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        }
+      }
+    }
+  }
+}

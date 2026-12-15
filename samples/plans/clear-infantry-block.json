@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    {
+      "op": "paintImpass",
+      "passType": "infantry",
+      "x": 24,
+      "z": 0,
+      "size": 3,
+      "blocked": false
+    }
+  ]
+}

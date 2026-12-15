@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    {
+      "op": "addLayer",
+      "name": "Buildings"
+    },
+    {
+      "op": "placeEntity",
+      "blueprint": "building_town_center_eng",
+      "layer": "buildings",
+      "owner": 1,
+      "x": 22,
+      "z": 22
+    },
+    {
+      "op": "placeEntity",
+      "blueprint": "building_house_control_eng",
+      "layer": "buildings",
+      "owner": 1,
+      "x": 30,
+      "z": 22
+    },
+    {
+      "op": "placeEntity",
+      "blueprint": "building_stone_wall_jin",
+      "layer": "buildings",
+      "owner": 0,
+      "x": -24,
+      "z": -20
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    {
+      "op": "addLayer",
+      "name": "city_walls"
+    },
+    {
+      "op": "addWallSpline",
+      "name": "North Wall",
+      "layer": "city_walls",
+      "blueprint": "building_defense_wall_chi",
+      "owner": 1,
+      "points": [
+        {
+          "x": -37,
+          "z": -18
+        },
+        {
+          "x": 15,
+          "z": -18
+        },
+        {
+          "x": 33,
+          "z": 0
+        },
+        {
+          "x": 33,
+          "z": 24
+        }
+      ]
+    }
+  ]
+}
