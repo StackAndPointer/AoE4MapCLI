@@ -15,7 +15,7 @@ namespace AoE4MapCLI.BridgeHost
             if (Array.IndexOf(args, "--help") >= 0) { PrintUsage(); return 0; }
             if (args.Length == 1 && args[0] == "--version")
             {
-                Console.WriteLine(typeof(Program).Assembly.GetName().Version.ToString(3));
+                Console.WriteLine(typeof(Program).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>().InformationalVersion);
                 return 0;
             }
             EditorHost host = null;

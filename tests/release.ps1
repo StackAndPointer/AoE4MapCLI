@@ -12,7 +12,7 @@ $exe = Join-Path $run 'AoE4MapCLI.BridgeHost.exe'
 $binary = [Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes($exe))
 if ($binary -match '[A-Za-z]:[\\/][^\x00]+\.pdb') { throw 'Binary embeds an absolute PDB path' }
 $expected = @(
-    'AoE4MapCLI.BridgeHost.exe', 'SKILL.md', 'skills/aoe4-map-camera/SKILL.md'
+    'AoE4MapCLI.BridgeHost.exe', 'AoE4MapCLI.LICENSE.txt', 'SKILL.md', 'skills/aoe4-map-camera/SKILL.md'
     foreach ($file in 'SKILL.md','agents/openai.yaml','references/reel.json','references/productions.md',
                       'references/post.md','scripts/reel.py','scripts/conform.py','scripts/verify.py') {
         "skills/aoe4-battle-film/$file"
@@ -25,6 +25,7 @@ if (Compare-Object $expected $actual -CaseSensitive) { throw "Unexpected release
 foreach ($file in $expected) {
     $source = switch ($file) {
         'SKILL.md' { 'skills/aoe4-map-cli/SKILL.md' }
+        'AoE4MapCLI.LICENSE.txt' { 'LICENSE' }
         'AoE4MapCLI.BridgeHost.exe' { "artifacts/deploy/net472/$file" }
         default { $file }
     }

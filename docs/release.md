@@ -1,5 +1,7 @@
 AoE4MapCLI edits Age of Empires IV scenarios, validates JSON plans and renders native map previews. The Windows x64 ZIP includes the CLI and three Skills for map editing, camera work and film production.
 
+AoE4MapCLI is licensed under the Apache License, Version 2.0 (Apache-2.0). See `AoE4MapCLI.LICENSE.txt` in the ZIP. The license does not cover the game, editor or third-party assets.
+
 1. Download the `win-x64.zip` asset, not the source archive. Compare its SHA-256 with the accompanying `.sha256` file.
 2. Extract it beside `EssenceEditor.exe` in your Age of Empires IV installation. Check for existing `SKILL.md` and `skills/` files before extracting.
 3. Run `.\AoE4MapCLI.BridgeHost.exe --version` and `.\AoE4MapCLI.BridgeHost.exe probe` in PowerShell. Use `--help` for commands.

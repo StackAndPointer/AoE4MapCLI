@@ -5,8 +5,8 @@
 Run in PowerShell 7 from the repository root on Windows with a .NET SDK and the .NET Framework 4.7.2 targeting pack:
 
 ```powershell
-./build-deploy.ps1 -PackageOnly -Version 1.0.0
-./tests/release.ps1 -Version 1.0.0
+./build-deploy.ps1 -PackageOnly -Version 1.0
+./tests/release.ps1 -Version 1.0
 ```
 
 The [release test](../release.ps1) extracts the ZIP, checks the checksum, allowlist and file hashes, and runs the packaged executable. It checks the version, help, sample plans, embedded Skill recipes, rejection of an empty plan and missing editor diagnostics. No game files or installation paths are needed.

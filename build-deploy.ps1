@@ -1,7 +1,7 @@
 #requires -Version 7.0
 param(
     [switch] $PackageOnly,
-    [ValidatePattern('^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$')]
+    [ValidatePattern('^(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){1,2}$')]
     [string] $Version
 )
 $ErrorActionPreference = 'Stop'
@@ -26,6 +26,7 @@ $name = 'AoE4MapCLI.BridgeHost.exe'
 $sourceExe = Join-Path $output $name
 $files = [ordered]@{
     $name = $sourceExe
+    'AoE4MapCLI.LICENSE.txt' = Join-Path $PSScriptRoot 'LICENSE'
     'SKILL.md' = Join-Path $PSScriptRoot 'skills/aoe4-map-cli/SKILL.md'
 }
 $bundledSkills = [ordered]@{

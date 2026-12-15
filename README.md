@@ -4,7 +4,7 @@ Create, edit and preview **Age of Empires IV** maps from the command line. Give 
 
 ![Native CLI viewport of a wooded valley at dusk](docs/valley.jpg)
 
-[Download a release](https://github.com/StackAndPointer/AoE4MapCLI/releases/latest) | [Build this valley](docs/scenario-editor-parity.md#build-the-valley) | [Capabilities and limits](docs/map-editing-coverage.md) | [Sample plans](samples/plans)
+[Download a release](https://github.com/StackAndPointer/AoE4MapCLI/releases/latest) | [Build this valley](docs/scenario-editor-parity.md#build-the-valley) | [Capabilities and limits](docs/map-editing-coverage.md) | [Sample plans](samples/plans) | [Apache-2.0](LICENSE)
 
 ## Install
 
@@ -83,12 +83,18 @@ The ZIP places the map Skill at `SKILL.md` and the other two under `skills/`. Al
 Use PowerShell 7, a .NET SDK with MSBuild and the .NET Framework 4.7.2 targeting pack on Windows. Building and testing the ZIP do not require game files. From the repository root:
 
 ```powershell
-./build-deploy.ps1 -PackageOnly -Version 1.0.0
-./tests/release.ps1 -Version 1.0.0
+./build-deploy.ps1 -PackageOnly -Version 1.0
+./tests/release.ps1 -Version 1.0
 ```
 
 To deploy and test against the installed editor, follow the [smoke test guide](tests/smoke/README.md). The CLI binds to the editor at runtime. It does not rebuild the editor, launch the game or distribute game assemblies.
 
-Only a pushed version tag such as `v1.0.0` starts [release CI](.github/workflows/release.yml). It builds the tagged version on Windows, tests the extracted package, then publishes the ZIP and checksum on GitHub Releases. Branch pushes and pull requests do not start the workflow.
+Only pushed version tags in the form `vMAJOR.MINOR` or `vMAJOR.MINOR.PATCH` start [release CI](.github/workflows/release.yml). It builds the tagged version on Windows, tests the extracted package, then publishes the ZIP and checksum on GitHub Releases. Branch pushes and pull requests do not start the workflow.
 
-AoE4MapCLI is an independent project, not an official game tool.
+## License
+
+Copyright 2026 StackAndPointer and AoE4MapCLI contributors.
+
+AoE4MapCLI's original code, documentation, sample plans and Skills are licensed under the [Apache License, Version 2.0](LICENSE). The Windows ZIP includes the license as `AoE4MapCLI.LICENSE.txt`.
+
+AoE4MapCLI is an independent project, not an official game tool. This license does not cover Age of Empires IV, the editor, third-party assets, trademarks or game content shown in screenshots.
