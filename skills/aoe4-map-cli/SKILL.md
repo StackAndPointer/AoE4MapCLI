@@ -134,6 +134,26 @@ Match a unique target within 0.01 per axis and edit it only once. Supply `x` and
 
 ### Scene objects, squads, lights and markers
 
+#### Playable military formations
+
+For a skirmish map, controllable pre-placed troops must be `Squad` scene objects
+created with `addObject` and an exact installed `sbps/...` asset. `placeEntity`
+creates a single `Entity`; it may render, but can lack the normal selection panel
+and be nearly uncontrollable in-game. Do not silently substitute another unit:
+query `list-assets --map MAP --query Squad:unit_name`, convert only unique
+same-unit matches, and leave unmatched units as-is with a report.
+
+- Preserve the original layer, player slot, X/Y/Z and facing. Bridge matrix
+  facing uses `yawDegrees = -atan2(m02,m00) * 180/pi`; verify the saved
+  orientation by reopening the output.
+- Use player slots 1-16 for ownership. Do not depend on lobby civilization
+  selection to remap a placed unit, and do not add cross-civilization
+  compatibility unless explicitly requested.
+- After saving, check Squad counts and every converted unit's asset, owner,
+  layer, position and orientation. Then build/install the SGA and perform an
+  actual in-game select, move and attack check; editor readback alone is not
+  gameplay proof.
+
 ~~~json
 {"schemaVersion":1,"operations":[
   {"op":"addLayer","name":"valley_props"},

@@ -22,6 +22,8 @@ Follow `aoe4-map-cli` (`../aoe4-map-cli/SKILL.md` in source, `../../SKILL.md` in
 - **New location or requested new map:** start from `new-fixture --scenario-type Campaign`. Block out terrain, water and settlements before materials, routes, walls, gates, buildings, trees and people. Keep the deliverable separate from marker-free filming copies. Do not rename an old map to represent a new location.
 - For each plan run `plan-validate`, `apply --dry-run` and `apply --out` into a fresh sibling folder. Check exit codes, JSON `ok` and independent readback. Check footprints, wall endpoints, gate entities, road centerlines and `inspect-impass`. Editor masks are not in-game routes. Recheck source hashes.
 - Fit density to visible road width and figure spacing. Narrow columns, break up long groups and leave room at turns. Keep foreground silhouettes clear. Suggest scale with depth and surroundings. Review overhead and actual camera views.
+- For skirmish gameplay maps, place controllable formations as `Squad` objects with exact same-unit `sbps/...` assets, not single `Entity` placements. Keep owner, layer, position and facing; report units with no exact SBP match instead of substituting. Do not attempt cross-civilization remapping. See [aoe4-map-cli](../aoe4-map-cli/SKILL.md#scene-objects-squads-lights-and-markers).
+- After packaging and installing, verify each map loads in the game's local Crafted Maps list, then test selecting and commanding a pre-placed formation in an actual match. A successful build or editor readback does not establish in-game control.
 
 ## 3. Time narration before capture
 
